@@ -56,8 +56,10 @@ character). No prompting will be done in this case.
 
 To use a yubihsm key, you need to specify both a passphrase file (-a
 option) and key id (-i option). The contents of the passphrase file is
-a single line with the authorization id (decimal number), and the
-corresponding passphrase, separated by a single ':' character.
+one or more lines with port number, authorization id (decimal number),
+and the corresponding passphrase, separated by a single ':'
+characters. The port number is the listening port (on localhost) of a
+yubihsm-connector process.
 
 When using yubihsm key(s), the agent needs a separate
 yubihsm-connector process to be running for each yubihsm key. TODO:
@@ -113,7 +115,7 @@ stdout, they are written as one line each, pid first.
 	set.SetParameters("[cmd ...]")
 	set.SetUsage(func() { fmt.Print(usage) })
 	set.FlagLong(&keyId, "key-id", 'i', "yubihsm key id")
-	set.FlagLong(&hsmPassFile, "hsm-passphrase-file", 'a', "for yubihsm, file with auth-id:passphrase")
+	set.FlagLong(&hsmPassFile, "hsm-passphrase-file", 'a', "for yubihsm, file with port-number:auth-id:passphrase")
 	set.FlagLong(&keyFiles, "key-file", 'k', "Ed25519 or ML-DSA-44 private key file in OpenSSH PEM Format. Can be used several times.")
 	set.FlagLong(&keyPassFile, "key-passphrase-file", 'p', "file with lines of: key-file:passphrase")
 	set.FlagLong(&socketName, "socket-name", 's', "name of unix socket")
@@ -330,7 +332,7 @@ func sshFromMultiEd25519HSM(hsmPassFile string, keyId int, retry bool) (string, 
 		if len(line) == 0 || line[0] == '#' {
 			continue
 		}
-		// On each line expect three things separated by colons: port number, key id, passphrase
+		// On each line expect three things separated by colons: port number, auth id, passphrase
 		colon1 := strings.Index(line, ":")
 		colon2 := strings.Index(line[colon1+1:], ":")
 		if colon1 < 0 || colon2 < 0 {
