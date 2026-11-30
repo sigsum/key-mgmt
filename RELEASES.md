@@ -4,7 +4,7 @@
 
 The following programs are releases and supported:
 
-  - `scripts/`
+  - `scripts/yhp-*`
   - `cmd/sigsum-agent`
 
 Releases are announced on the [sigsum-announce][] mailing list. The
