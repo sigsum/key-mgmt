@@ -1,8 +1,14 @@
-NEWS for key-mgmt v0.2.x
+NEWS for key-mgmt v0.3.0
 
     Features:
 
-    * sigsum-agent: Support -k option multiple times.
+    * sigsum-agent: support for parallel signing using multiple
+      yubihsm; the file passed to --hsm-passphrase-file (formerly
+      --auth-file) now has 3 colon-seperated fields on each line, the
+      new first field is the port number (on localhost) where a
+      yubihsm-connector is listening.
+
+    * sigsum-agent: Support -k (--key-file) option multiple times.
 
     * sigsum-agent: Support ML-DSA-44 private keys in OpenSSH
       PEM-format, serialization modelled after Ed25519.
@@ -11,13 +17,23 @@ NEWS for key-mgmt v0.2.x
       the OpenSSH PEM-format.
 
     * sigsum-agent: Add support for loading passphrase encrypted
-      private keys. Passphrase(s) are input on terminal, or provided
-      in a file, for non-interactive use.
+      private keys.  Passphrase(s) are input on terminal, or provided
+      in a file, for non-interactive use; option -p
+      (--key-passphrase-file)
+
+    * Documentation for a plan on how to provision and manage ML-DSA
+      softkeys (docs/softkey.md), including example scripts.
 
     Incompatible changes:
 
     * sigsum-agent: the --auth-file option was renamed to
       --hsm-passphrase-file; the short option -a is unchanged.
+
+    * sigsum-agent: the option -c was removed, the new
+      hsm-passphrase-file format has port number, see above.  As that
+      config now implies that the connector is listening on localhost,
+      access to a connector running elsewhere would have to be arranged
+      by TCP port forwarding.
 
     Bug fixes:
 
